@@ -95,14 +95,14 @@ export default async function handler(
     })
     
     // Sort by online status and then by name
-    friendsWithDetails.sort((a: any, b: any) => {
+    friendsWithDetails.sort((a, b) => {
       if (a.personastate === 1 && b.personastate !== 1) return -1
       if (a.personastate !== 1 && b.personastate === 1) return 1
       return a.personaname.localeCompare(b.personaname)
     })
     
     res.status(200).json({ friends: friendsWithDetails })
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Error fetching Steam friends:', error)
     
     if (error.response?.status === 403 || error.response?.status === 401) {

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useSession } from "next-auth/react";
 import { GetServerSideProps } from "next";
 import { getServerSession } from "next-auth/next";
@@ -40,7 +40,7 @@ export default function Steam() {
       });
       setSteamProfile(response.data.profile);
       setSteamId("");
-    } catch (error: any) {
+    } catch (error) {
       setError(
         error.response?.data?.message || "Failed to connect Steam account"
       );
@@ -53,7 +53,7 @@ export default function Steam() {
     try {
       const response = await axios.get("/api/steam/auth");
       window.location.href = response.data.url;
-    } catch (error) {
+    } catch {
       setError("Failed to initiate Steam login");
     }
   };
@@ -62,7 +62,7 @@ export default function Steam() {
     try {
       await axios.post("/api/steam/disconnect");
       setSteamProfile(null);
-    } catch (error) {
+    } catch {
       setError("Failed to disconnect Steam account");
     }
   };
@@ -73,10 +73,23 @@ export default function Steam() {
       if (response.data.profile) {
         setSteamProfile(response.data.profile);
       }
-    } catch (error) {
+    } catch {
       // User doesn't have Steam connected, that's fine
     }
   };
+
+  const loadSteamProfileFromSession = useCallback(async () => {
+    if (!session?.user?.steamId) return;
+
+    try {
+      const response = await axios.get("/api/steam/profile");
+      if (response.data.profile) {
+        setSteamProfile(response.data.profile);
+      }
+    } catch (error) {
+      console.error("Error loading Steam profile from session:", error);
+    }
+  }, [session?.user?.steamId]);
 
   useEffect(() => {
     // Check for auth callback parameters
@@ -99,20 +112,7 @@ export default function Steam() {
     } else {
       loadSteamProfile();
     }
-  }, [session]);
-
-  const loadSteamProfileFromSession = async () => {
-    if (!session?.user?.steamId) return;
-
-    try {
-      const response = await axios.get("/api/steam/profile");
-      if (response.data.profile) {
-        setSteamProfile(response.data.profile);
-      }
-    } catch (error) {
-      console.error("Error loading Steam profile from session:", error);
-    }
-  };
+  }, [session, loadSteamProfileFromSession]);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900">
@@ -247,39 +247,6 @@ export default function Steam() {
               onClick={() =>
                 steamProfile &&
                 (window.location.href = `/steam/library?steamid=${steamProfile.steamid}`)
-              }
-            />
-
-            <UtilityCard
-              title="Achievement Hunter"
-              description="Find games with easy achievements to complete"
-              icon="🏆"
-              available={!!steamProfile}
-              onClick={() =>
-                steamProfile &&
-                (window.location.href = `/steam/achievements?steamid=${steamProfile.steamid}`)
-              }
-            />
-
-            <UtilityCard
-              title="Price History"
-              description="Track price history and get alerts for wishlisted games"
-              icon="💰"
-              available={!!steamProfile}
-              onClick={() =>
-                steamProfile &&
-                (window.location.href = `/steam/prices?steamid=${steamProfile.steamid}`)
-              }
-            />
-
-            <UtilityCard
-              title="Random Game Picker"
-              description="Can't decide what to play? Let us pick for you!"
-              icon="🎲"
-              available={!!steamProfile}
-              onClick={() =>
-                steamProfile &&
-                (window.location.href = `/steam/random?steamid=${steamProfile.steamid}`)
               }
             />
 

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
 import { GetServerSideProps } from 'next'
 import { getServerSession } from 'next-auth/next'
@@ -25,9 +25,9 @@ export default function MySubmissions() {
 
   useEffect(() => {
     fetchMySubmissions()
-  }, [])
+  }, [fetchMySubmissions])
 
-  const fetchMySubmissions = async () => {
+  const fetchMySubmissions = useCallback(async () => {
     try {
       const response = await axios.get(`/api/submissions?userId=${session?.user?.id}`)
       setSubmissions(response.data.submissions)
@@ -36,7 +36,7 @@ export default function MySubmissions() {
     } finally {
       setLoading(false)
     }
-  }
+  }, [session?.user?.id])
 
   const deleteSubmission = async (id: string) => {
     if (!confirm('Are you sure you want to delete this submission?')) return
@@ -113,7 +113,7 @@ export default function MySubmissions() {
               <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20">
                 <h3 className="text-xl font-semibold text-white mb-4">No submissions yet</h3>
                 <p className="text-gray-300 mb-6">
-                  You haven't submitted any content yet. Start by submitting a question, topic, or media link!
+                  You haven&apos;t submitted any content yet. Start by submitting a question, topic, or media link!
                 </p>
                 <Link
                   href="/submit"

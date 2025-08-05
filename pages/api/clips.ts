@@ -33,7 +33,7 @@ export default async function handler(
       }
     )
 
-    const clips = clipsResponse.data.data.map((clip: any) => ({
+    const clips = clipsResponse.data.data.map((clip: { id: string; url: string; embed_url: string; title: string; view_count: number; created_at: string; thumbnail_url: string; duration: number; creator_name: string }) => ({
       id: clip.id,
       url: clip.url,
       embed_url: clip.embed_url,

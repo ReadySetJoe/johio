@@ -29,7 +29,7 @@ export default async function handler(
     const { status, priority } = req.body
 
     try {
-      const updateData: any = {}
+      const updateData: Record<string, unknown> = {}
       
       if (status && Object.values(SubmissionStatus).includes(status)) {
         updateData.status = status

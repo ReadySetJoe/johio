@@ -98,7 +98,7 @@ async function resolveVanityUrl(vanityName: string): Promise<string | null> {
     }
     
     return null
-  } catch (error) {
+  } catch {
     return null
   }
 }
@@ -121,7 +121,7 @@ async function getSteamProfile(steamId: string) {
     }
     
     return null
-  } catch (error) {
+  } catch {
     return null
   }
 }

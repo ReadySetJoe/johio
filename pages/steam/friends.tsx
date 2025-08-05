@@ -73,8 +73,8 @@ export default function SteamFriends() {
       setError('')
       const response = await axios.get(`/api/steam/friends?steamid=${steamId}`)
       setFriends(response.data.friends)
-    } catch (error: any) {
-      setError(error.response?.data?.message || 'Failed to load friends list')
+    } catch (error: unknown) {
+      setError((error as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Failed to load friends list')
     } finally {
       setLoading(false)
     }
@@ -109,8 +109,8 @@ export default function SteamFriends() {
       })
       setComparison(response.data)
       setShowComparison(true)
-    } catch (error: any) {
-      setError(error.response?.data?.message || 'Failed to compare libraries')
+    } catch (error: unknown) {
+      setError((error as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Failed to compare libraries')
     } finally {
       setComparing(false)
     }
@@ -323,7 +323,7 @@ export default function SteamFriends() {
                   Recommended to Play Together
                 </h2>
                 <p className="text-gray-300 mb-4">
-                  Multiplayer games that everyone owns but haven't played much
+                  Multiplayer games that everyone owns but haven&apos;t played much
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {comparison.statistics.recommendedGames.slice(0, 6).map(game => (

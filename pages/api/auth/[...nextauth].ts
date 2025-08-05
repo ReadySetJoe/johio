@@ -23,7 +23,7 @@ export const authOptions: NextAuthOptions = {
       token: {
         url: 'https://id.twitch.tv/oauth2/token',
         async request(context) {
-          const { provider, params, checks } = context
+          const { provider, params } = context
           const redirectUri = `${process.env.NEXTAUTH_URL}/api/auth/callback/${provider.id}`
           
           const response = await fetch('https://id.twitch.tv/oauth2/token', {
@@ -61,7 +61,7 @@ export const authOptions: NextAuthOptions = {
           return await response.json()
         },
       },
-      profile(profile: any) {
+      profile(profile: { data: Array<{ id: string; display_name: string; email: string; profile_image_url: string }> }) {
         return {
           id: profile.data[0].id,
           name: profile.data[0].display_name,
@@ -83,10 +83,10 @@ export const authOptions: NextAuthOptions = {
     async session({ session, user }) {
       if (session.user && user) {
         session.user.id = user.id
-        session.user.twitchId = (user as any).twitchId
-        session.user.steamId = (user as any).steamId
-        session.user.isSubscriber = (user as any).isSubscriber || false
-        session.user.isAdmin = (user as any).isAdmin || false
+        session.user.twitchId = (user as { twitchId?: string }).twitchId
+        session.user.steamId = (user as { steamId?: string }).steamId
+        session.user.isSubscriber = (user as { isSubscriber?: boolean }).isSubscriber || false
+        session.user.isAdmin = (user as { isAdmin?: boolean }).isAdmin || false
         
         // Get Twitch account to access tokens and update user data
         try {
@@ -101,7 +101,7 @@ export const authOptions: NextAuthOptions = {
             session.accessToken = twitchAccount.access_token
             
             // Update user with Twitch ID if not set
-            if (twitchAccount.providerAccountId && !(user as any).twitchId) {
+            if (twitchAccount.providerAccountId && !(user as { twitchId?: string }).twitchId) {
               await prisma.user.update({
                 where: { id: user.id },
                 data: {

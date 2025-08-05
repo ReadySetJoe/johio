@@ -47,13 +47,14 @@ function TwitchIcon() {
   )
 }
 
-function SteamIcon() {
-  return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 2a10 10 0 0 0-10 10v.5a.5.5 0 0 0 .5.5H3a1 1 0 0 0 1-1v-.5a8 8 0 1 1 16 0v.5a1 1 0 0 0 1 1h.5a.5.5 0 0 0 .5-.5V12A10 10 0 0 0 12 2zm-4 9a3 3 0 1 0 6 0 3 3 0 0 0-6 0zm3-1.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z" />
-    </svg>
-  )
-}
+// Steam icon component - currently unused but kept for future use
+// function SteamIcon() {
+//   return (
+//     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+//       <path d="M12 2a10 10 0 0 0-10 10v.5a.5.5 0 0 0 .5.5H3a1 1 0 0 0 1-1v-.5a8 8 0 1 1 16 0v.5a1 1 0 0 0 1 1h.5a.5.5 0 0 0 .5-.5V12A10 10 0 0 0 12 2zm-4 9a3 3 0 1 0 6 0 3 3 0 0 0-6 0zm3-1.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z" />
+//     </svg>
+//   )
+// }
 
 export const getServerSideProps: GetServerSideProps = async (context) => {
   const session = await getSession(context)

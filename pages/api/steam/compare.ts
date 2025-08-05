@@ -87,7 +87,7 @@ export default async function handler(
     })
 
     // Categorize games
-    const sharedGames: any[] = []
+    const sharedGames: Array<{ game: GameWithCategories; owners: Array<{ steamid: string; personaname: string; playtime: number }> }> = []
     const uniqueGames = new Map<string, SteamGame[]>()
     
     // Process games in parallel for better performance
@@ -126,11 +126,18 @@ export default async function handler(
       }
     }))
 
-    // Sort shared games by total playtime
+    // Sort shared games by number of owners first, then by average playtime
     sharedGames.sort((a, b) => {
-      const totalPlaytimeA = a.owners.reduce((sum: number, owner: any) => sum + owner.playtime, 0)
-      const totalPlaytimeB = b.owners.reduce((sum: number, owner: any) => sum + owner.playtime, 0)
-      return totalPlaytimeB - totalPlaytimeA
+      // First sort by number of owners (descending)
+      const ownerDiff = b.owners.length - a.owners.length
+      if (ownerDiff !== 0) {
+        return ownerDiff
+      }
+      
+      // If same number of owners, sort by average playtime (descending)
+      const avgPlaytimeA = a.owners.reduce((sum: number, owner) => sum + owner.playtime, 0) / a.owners.length
+      const avgPlaytimeB = b.owners.reduce((sum: number, owner) => sum + owner.playtime, 0) / b.owners.length
+      return avgPlaytimeB - avgPlaytimeA
     })
 
     // Find recommended games (shared multiplayer games with low total playtime)
@@ -168,7 +175,7 @@ export default async function handler(
         recommendedGames
       }
     })
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('Error comparing libraries:', error)
     res.status(500).json({ 
       message: 'Failed to compare libraries. Please try again.' 
@@ -243,7 +250,7 @@ async function getGameCategories(appid: number): Promise<string[]> {
     
     // Extract multiplayer-related categories
     const multiplayerCategories = gameData.data.categories
-      .filter((cat: any) => {
+      .filter((cat: { id: number; description: string }) => {
         const categoryId = cat.id
         // Steam category IDs for multiplayer features
         const multiplayerIds = [
@@ -256,11 +263,11 @@ async function getGameCategories(appid: number): Promise<string[]> {
         ]
         return multiplayerIds.includes(categoryId)
       })
-      .map((cat: any) => cat.description)
+      .map((cat: { description: string }) => cat.description)
     
     gameCategories.set(appid, multiplayerCategories)
     return multiplayerCategories
-  } catch (error) {
+  } catch {
     // Fallback to name-based detection if store API fails
     const game = await getGameNameFromCache(appid)
     if (game) {
@@ -272,6 +279,8 @@ async function getGameCategories(appid: number): Promise<string[]> {
       gameCategories.set(appid, categories)
       return categories
     }
+    
+    // If all else fails, return empty array
     
     gameCategories.set(appid, [])
     return []

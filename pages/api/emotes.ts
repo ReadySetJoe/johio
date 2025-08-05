@@ -31,7 +31,7 @@ export default async function handler(
       }
     )
 
-    const emotes = emoteResponse.data.data.map((emote: any) => ({
+    const emotes = emoteResponse.data.data.map((emote: { id: string; name: string; images: Record<string, string>; tier: string; emote_type: string; emote_set_id: string; format: string[] }) => ({
       id: emote.id,
       name: emote.name,
       images: emote.images,
