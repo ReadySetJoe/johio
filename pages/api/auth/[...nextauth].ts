@@ -68,6 +68,10 @@ export const authOptions: NextAuthOptions = {
           email: profile.data[0].email,
           image: profile.data[0].profile_image_url,
           twitchId: profile.data[0].id,
+          steamId: null,
+          isSubscriber: false,
+          subscriptionTier: null,
+          isAdmin: false,
         }
       },
     },
@@ -75,18 +79,38 @@ export const authOptions: NextAuthOptions = {
   callbacks: {
     async jwt({ token, account, profile }) {
       if (account && profile) {
-        token.accessToken = account.access_token
-        token.twitchId = profile.data?.[0]?.id
+        token.accessToken = account.access_token as string
+        const twitchProfile = profile as { data?: Array<{ id: string }> }
+        token.twitchId = twitchProfile.data?.[0]?.id as string
       }
       return token
     },
     async session({ session, user }) {
       if (session.user && user) {
-        session.user.id = user.id
-        session.user.twitchId = (user as { twitchId?: string }).twitchId
-        session.user.steamId = (user as { steamId?: string }).steamId
-        session.user.isSubscriber = (user as { isSubscriber?: boolean }).isSubscriber || false
-        session.user.isAdmin = (user as { isAdmin?: boolean }).isAdmin || false
+        const extendedUser = user as typeof user & {
+          twitchId?: string | null
+          steamId?: string | null
+          isSubscriber?: boolean
+          isAdmin?: boolean
+        }
+        
+        const extendedSession = session as typeof session & {
+          user: typeof session.user & {
+            id: string
+            twitchId: string | null
+            steamId: string | null
+            isSubscriber: boolean
+            isAdmin: boolean
+            subscriptionTier: string | null
+          }
+          accessToken?: string
+        }
+        
+        extendedSession.user.id = user.id
+        extendedSession.user.twitchId = extendedUser.twitchId || null
+        extendedSession.user.steamId = extendedUser.steamId || null
+        extendedSession.user.isSubscriber = extendedUser.isSubscriber || false
+        extendedSession.user.isAdmin = extendedUser.isAdmin || false
         
         // Get Twitch account to access tokens and update user data
         try {
@@ -98,21 +122,21 @@ export const authOptions: NextAuthOptions = {
           })
           
           if (twitchAccount?.access_token) {
-            session.accessToken = twitchAccount.access_token
+            extendedSession.accessToken = twitchAccount.access_token
             
             // Update user with Twitch ID if not set
-            if (twitchAccount.providerAccountId && !(user as { twitchId?: string }).twitchId) {
+            if (twitchAccount.providerAccountId && !extendedUser.twitchId) {
               await prisma.user.update({
                 where: { id: user.id },
                 data: {
                   twitchId: twitchAccount.providerAccountId,
                 }
               })
-              session.user.twitchId = twitchAccount.providerAccountId
+              extendedSession.user.twitchId = twitchAccount.providerAccountId
             }
             
             // Update subscription status
-            const twitchId = session.user.twitchId || twitchAccount.providerAccountId
+            const twitchId = extendedSession.user.twitchId || twitchAccount.providerAccountId
             if (twitchId) {
               try {
                 const response = await axios.get(
@@ -141,8 +165,8 @@ export const authOptions: NextAuthOptions = {
                   }
                 })
                 
-                session.user.isSubscriber = isSubscriber
-                session.user.subscriptionTier = tier
+                extendedSession.user.isSubscriber = isSubscriber
+                extendedSession.user.subscriptionTier = tier
               } catch (error) {
                 console.error('Error updating subscription status:', error)
               }
@@ -152,7 +176,7 @@ export const authOptions: NextAuthOptions = {
           console.error('Error in session callback:', error)
         }
       }
-      return session
+      return session as typeof session
     },
   },
   pages: {

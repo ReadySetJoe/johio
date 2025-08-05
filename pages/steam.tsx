@@ -40,10 +40,8 @@ export default function Steam() {
       });
       setSteamProfile(response.data.profile);
       setSteamId("");
-    } catch (error) {
-      setError(
-        error.response?.data?.message || "Failed to connect Steam account"
-      );
+    } catch {
+      setError("Failed to connect Steam account");
     } finally {
       setLoading(false);
     }

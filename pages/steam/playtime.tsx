@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
-import { useSession } from "next-auth/react";
 import { GetServerSideProps } from "next";
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "../api/auth/[...nextauth]";
@@ -431,8 +430,7 @@ export default function PlaytimeAnalysis() {
               {renderPaginationControls(
                 masteredPage,
                 stats.progression.masteredGames.length,
-                setMasteredPage,
-                "mastered"
+                setMasteredPage
               )}
             </div>
           )}
@@ -475,8 +473,7 @@ export default function PlaytimeAnalysis() {
               {renderPaginationControls(
                 favoritesPage,
                 stats.progression.currentFavorites.length,
-                setFavoritesPage,
-                "favorites"
+                setFavoritesPage
               )}
             </div>
           )}
@@ -519,8 +516,7 @@ export default function PlaytimeAnalysis() {
               {renderPaginationControls(
                 bingePage,
                 stats.patterns.bingePlaying.bingeGames.length,
-                setBingePage,
-                "binge"
+                setBingePage
               )}
             </div>
           )}
@@ -565,8 +561,7 @@ export default function PlaytimeAnalysis() {
               {renderPaginationControls(
                 abandonedPage,
                 stats.progression.abandonedGames.length,
-                setAbandonedPage,
-                "abandoned"
+                setAbandonedPage
               )}
             </div>
           )}
