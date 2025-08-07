@@ -142,8 +142,15 @@ export default function Admin() {
   };
 
   const toggleUserAdmin = async (userId: string, isAdmin: boolean) => {
-    if (!confirm(`Are you sure you want to ${isAdmin ? 'grant' : 'revoke'} admin privileges?`)) return;
-    
+    if (
+      !confirm(
+        `Are you sure you want to ${
+          isAdmin ? "grant" : "revoke"
+        } admin privileges?`
+      )
+    )
+      return;
+
     setUpdatingId(userId);
     try {
       await axios.put(`/api/admin/users/${userId}`, { isAdmin });
@@ -217,14 +224,14 @@ export default function Admin() {
       </Head>
 
       <div className="container mx-auto px-4 py-8">
+        <Link
+          href="/rewards"
+          className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors duration-200"
+        >
+          ← Back to Rewards
+        </Link>
         <header className="mb-8">
-          <div className="flex justify-between items-center mb-6">
-            <Link
-              href="/rewards"
-              className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors duration-200"
-            >
-              ← Back to Rewards
-            </Link>
+          <div className="flex justify-between items-center my-6">
             <h1 className="text-4xl font-bold text-white">Admin Dashboard</h1>
             <div></div>
           </div>
@@ -298,7 +305,9 @@ export default function Admin() {
 
             {/* Quick Actions */}
             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20">
-              <h2 className="text-2xl font-bold text-white mb-4">Quick Actions</h2>
+              <h2 className="text-2xl font-bold text-white mb-4">
+                Quick Actions
+              </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <button
                   onClick={() => setActiveTab("submissions")}
@@ -332,25 +341,28 @@ export default function Admin() {
         {!loading && activeTab === "submissions" && (
           <div className="max-w-6xl mx-auto">
             <div className="flex justify-center space-x-4 mb-8">
-              {["all", "pending", "approved", "rejected", "used"].map(status => (
-                <button
-                  key={status}
-                  onClick={() => setFilter(status)}
-                  className={`px-4 py-2 rounded-lg transition-colors duration-200 capitalize ${
-                    filter === status
-                      ? "bg-purple-600 text-white"
-                      : "bg-white/10 text-gray-300 hover:bg-white/20"
-                  }`}
-                >
-                  {status} (
-                  {
-                    submissions.filter(
-                      s => status === "all" || s.status.toLowerCase() === status
-                    ).length
-                  }
-                  )
-                </button>
-              ))}
+              {["all", "pending", "approved", "rejected", "used"].map(
+                status => (
+                  <button
+                    key={status}
+                    onClick={() => setFilter(status)}
+                    className={`px-4 py-2 rounded-lg transition-colors duration-200 capitalize ${
+                      filter === status
+                        ? "bg-purple-600 text-white"
+                        : "bg-white/10 text-gray-300 hover:bg-white/20"
+                    }`}
+                  >
+                    {status} (
+                    {
+                      submissions.filter(
+                        s =>
+                          status === "all" || s.status.toLowerCase() === status
+                      ).length
+                    }
+                    )
+                  </button>
+                )
+              )}
             </div>
 
             {filteredSubmissions.length === 0 ? (
@@ -507,7 +519,7 @@ export default function Admin() {
               <input
                 type="text"
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={e => setSearchTerm(e.target.value)}
                 placeholder="Search users by name, email, or Twitch ID..."
                 className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500"
               />
@@ -522,17 +534,32 @@ export default function Admin() {
                 <table className="w-full">
                   <thead className="bg-white/5">
                     <tr>
-                      <th className="px-6 py-4 text-left text-white font-semibold">User</th>
-                      <th className="px-6 py-4 text-left text-white font-semibold">Email</th>
-                      <th className="px-6 py-4 text-center text-white font-semibold">Status</th>
-                      <th className="px-6 py-4 text-center text-white font-semibold">Submissions</th>
-                      <th className="px-6 py-4 text-center text-white font-semibold">Joined</th>
-                      <th className="px-6 py-4 text-center text-white font-semibold">Actions</th>
+                      <th className="px-6 py-4 text-left text-white font-semibold">
+                        User
+                      </th>
+                      <th className="px-6 py-4 text-left text-white font-semibold">
+                        Email
+                      </th>
+                      <th className="px-6 py-4 text-center text-white font-semibold">
+                        Status
+                      </th>
+                      <th className="px-6 py-4 text-center text-white font-semibold">
+                        Submissions
+                      </th>
+                      <th className="px-6 py-4 text-center text-white font-semibold">
+                        Joined
+                      </th>
+                      <th className="px-6 py-4 text-center text-white font-semibold">
+                        Actions
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/10">
                     {filteredUsers.map(user => (
-                      <tr key={user.id} className="hover:bg-white/5 transition-colors">
+                      <tr
+                        key={user.id}
+                        className="hover:bg-white/5 transition-colors"
+                      >
                         <td className="px-6 py-4">
                           <div className="flex items-center space-x-3">
                             {user.image && (
@@ -545,9 +572,13 @@ export default function Admin() {
                               />
                             )}
                             <div>
-                              <div className="text-white font-medium">{user.name || "Unknown"}</div>
+                              <div className="text-white font-medium">
+                                {user.name || "Unknown"}
+                              </div>
                               {user.twitchId && (
-                                <div className="text-gray-400 text-sm">@{user.twitchId}</div>
+                                <div className="text-gray-400 text-sm">
+                                  @{user.twitchId}
+                                </div>
                               )}
                             </div>
                           </div>
@@ -564,7 +595,9 @@ export default function Admin() {
                             )}
                             {user.isSubscriber && (
                               <span className="px-2 py-1 bg-green-500/20 text-green-300 text-xs rounded-full">
-                                Subscriber {user.subscriptionTier && `(T${user.subscriptionTier})`}
+                                Subscriber{" "}
+                                {user.subscriptionTier &&
+                                  `(T${user.subscriptionTier})`}
                               </span>
                             )}
                             {user.steamId && (
@@ -582,7 +615,9 @@ export default function Admin() {
                         </td>
                         <td className="px-6 py-4 text-center">
                           <button
-                            onClick={() => toggleUserAdmin(user.id, !user.isAdmin)}
+                            onClick={() =>
+                              toggleUserAdmin(user.id, !user.isAdmin)
+                            }
                             disabled={updatingId === user.id}
                             className={`px-3 py-1 text-sm rounded transition-colors duration-200 ${
                               user.isAdmin
@@ -590,7 +625,11 @@ export default function Admin() {
                                 : "bg-green-600 hover:bg-green-700 text-white"
                             } disabled:opacity-50`}
                           >
-                            {updatingId === user.id ? "..." : user.isAdmin ? "Remove Admin" : "Make Admin"}
+                            {updatingId === user.id
+                              ? "..."
+                              : user.isAdmin
+                              ? "Remove Admin"
+                              : "Make Admin"}
                           </button>
                         </td>
                       </tr>
