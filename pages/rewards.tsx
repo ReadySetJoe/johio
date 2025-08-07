@@ -75,7 +75,7 @@ export default function Rewards() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900">
+    <div className="min-h-screen bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 flex flex-col items-center justify-center pb-8">
       <Head>
         <title>Rewards - JoePowers Subscriber Hub</title>
       </Head>
@@ -83,14 +83,6 @@ export default function Rewards() {
       <div className="container mx-auto px-4 py-8">
         <header className="text-center mb-12">
           <div className="flex justify-between items-center mb-6">
-            {session?.user?.isAdmin && (
-              <Link
-                href="/admin"
-                className="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-lg transition-colors duration-200"
-              >
-                Admin Dashboard
-              </Link>
-            )}
             <h1 className="text-4xl font-bold text-white">
               JoePowers Subscriber Hub
             </h1>
@@ -119,14 +111,6 @@ export default function Rewards() {
           />
 
           <RewardCard
-            title="Emote Downloads"
-            description="Download high-quality versions of channel emotes"
-            icon={<EmoteIcon />}
-            action="Download Emotes"
-            onClick={() => (window.location.href = "/emotes")}
-          />
-
-          <RewardCard
             title="Steam Utilities"
             description="Connect your Steam account for exclusive utilities"
             icon={<SteamIcon />}
@@ -143,22 +127,38 @@ export default function Rewards() {
           />
 
           <RewardCard
-            title="Clips Archive"
-            description="Access to past stream highlights and clips"
-            icon={<VideoIcon />}
-            action="Browse Archive"
-            onClick={() => (window.location.href = "/clips")}
-          />
-
-          <RewardCard
             title="My Submissions"
             description="Track your submitted questions and content"
             icon={<ImageIcon />}
             action="View Submissions"
             onClick={() => (window.location.href = "/my-submissions")}
           />
+
+          <RewardCard
+            title="Emote Downloads"
+            description="Download high-quality versions of channel emotes"
+            icon={<EmoteIcon />}
+            action="Download Emotes"
+            onClick={() => (window.location.href = "/emotes")}
+          />
+
+          <RewardCard
+            title="Clips Archive"
+            description="Access to past stream highlights and clips"
+            icon={<VideoIcon />}
+            action="Browse Archive"
+            onClick={() => (window.location.href = "/clips")}
+          />
         </div>
       </div>
+      {session?.user?.isAdmin && (
+        <Link
+          href="/admin"
+          className="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-lg transition-colors duration-200"
+        >
+          Admin Dashboard
+        </Link>
+      )}
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { authOptions } from "./api/auth/[...nextauth]";
 import Head from "next/head";
 import Link from "next/link";
 import axios from "axios";
+import Image from "next/image";
 
 interface SteamProfile {
   steamid: string;
@@ -119,16 +120,15 @@ export default function Steam() {
       </Head>
 
       <div className="container mx-auto px-4 py-8">
-        <header className="text-center mb-12">
-          <div className="flex justify-between items-center mb-6">
-            <Link
-              href="/rewards"
-              className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors duration-200"
-            >
-              ← Back to Rewards
-            </Link>
+        <Link
+          href="/rewards"
+          className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors duration-200"
+        >
+          ← Back to Rewards
+        </Link>
+        <header className="text-center my-12">
+          <div className="flex justify-center items-center mb-6">
             <h1 className="text-4xl font-bold text-white">Steam Utilities</h1>
-            <div></div>
           </div>
           <p className="text-gray-300">
             Connect your Steam account to unlock exclusive utilities and
@@ -204,9 +204,11 @@ export default function Steam() {
             <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 mb-8">
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center space-x-4">
-                  <img
+                  <Image
                     src={steamProfile.avatarfull}
                     alt={steamProfile.personaname}
+                    width={64}
+                    height={64}
                     className="w-16 h-16 rounded-full"
                   />
                   <div>

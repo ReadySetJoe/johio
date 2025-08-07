@@ -6,6 +6,7 @@ import { authOptions } from "../api/auth/[...nextauth]";
 import Head from "next/head";
 import Link from "next/link";
 import axios from "axios";
+import Image from "next/image";
 
 interface SteamGame {
   appid: number;
@@ -81,6 +82,7 @@ export default function PlaytimeAnalysis() {
       const response = await axios.get(
         `/api/steam/playtime?steamid=${steamId}`
       );
+      console.log("Playtime stats response:", response.data);
       setStats(response.data);
     } catch (error: unknown) {
       setError(
@@ -216,13 +218,13 @@ export default function PlaytimeAnalysis() {
       </Head>
 
       <div className="container mx-auto px-4 py-8">
-        <header className="flex justify-between items-center mb-8">
-          <Link
-            href="/steam"
-            className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors duration-200"
-          >
-            ← Back to Steam Utilities
-          </Link>
+        <Link
+          href="/steam"
+          className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors duration-200"
+        >
+          ← Back to Steam Utilities
+        </Link>
+        <header className="flex justify-between items-center my-8">
           <h1 className="text-4xl font-bold text-white">
             ⏱️ Playtime Behavior
           </h1>
@@ -413,10 +415,13 @@ export default function PlaytimeAnalysis() {
                     key={game.appid}
                     className="flex items-center space-x-3 bg-white/5 rounded-lg p-3"
                   >
-                    <img
+                    <Image
                       src={getGameIcon(game)}
                       alt={game.name}
-                      className="w-12 h-12 rounded"
+                      width={48}
+                      height={48}
+                      priority
+                      className="rounded"
                     />
                     <div className="flex-1">
                       <p className="text-white font-medium">{game.name}</p>
@@ -456,10 +461,12 @@ export default function PlaytimeAnalysis() {
                     key={game.appid}
                     className="flex items-center space-x-3 bg-white/5 rounded-lg p-3"
                   >
-                    <img
+                    <Image
                       src={getGameIcon(game)}
                       alt={game.name}
-                      className="w-12 h-12 rounded"
+                      width={48}
+                      height={48}
+                      className="rounded"
                     />
                     <div className="flex-1">
                       <p className="text-white font-medium">{game.name}</p>
@@ -499,10 +506,12 @@ export default function PlaytimeAnalysis() {
                     key={game.appid}
                     className="flex items-center space-x-3 bg-white/5 rounded-lg p-3"
                   >
-                    <img
+                    <Image
                       src={getGameIcon(game)}
                       alt={game.name}
-                      className="w-12 h-12 rounded"
+                      width={48}
+                      height={48}
+                      className="rounded"
                     />
                     <div className="flex-1">
                       <p className="text-white font-medium">{game.name}</p>
@@ -542,10 +551,13 @@ export default function PlaytimeAnalysis() {
                     key={game.appid}
                     className="flex items-center space-x-3 bg-white/5 rounded-lg p-3"
                   >
-                    <img
+                    <Image
                       src={getGameIcon(game)}
                       alt={game.name}
-                      className="w-10 h-10 rounded"
+                      width={40}
+                      height={40}
+                      className="rounded"
+                      priority
                     />
                     <div className="flex-1 min-w-0">
                       <p className="text-white font-medium truncate">

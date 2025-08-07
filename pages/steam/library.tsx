@@ -6,6 +6,7 @@ import { authOptions } from "../api/auth/[...nextauth]";
 import Head from "next/head";
 import Link from "next/link";
 import axios from "axios";
+import Image from "next/image";
 
 interface Game {
   appid: number;
@@ -140,13 +141,13 @@ export default function GameCollection() {
       </Head>
 
       <div className="container mx-auto px-4 py-8">
-        <header className="flex justify-between items-center mb-8">
-          <Link
-            href="/steam"
-            className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors duration-200"
-          >
-            ← Back to Steam Utilities
-          </Link>
+        <Link
+          href="/steam"
+          className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors duration-200"
+        >
+          ← Back to Steam Utilities
+        </Link>
+        <header className="flex justify-between items-center my-8">
           <h1 className="text-4xl font-bold text-white">📚 Game Collection</h1>
           <div></div>
         </header>
@@ -187,22 +188,13 @@ export default function GameCollection() {
             </h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="text-center">
-                <div className="bg-gray-500 rounded-lg p-4 mb-2">
+                <div className="bg-orange-500 rounded-lg p-4 mb-2">
                   <div className="text-2xl font-bold text-white">
-                    {stats.diversity.playtimeSpread.untouched}
+                    {stats.diversity.playtimeSpread.mastered}
                   </div>
                 </div>
-                <div className="text-sm text-gray-300">Untouched</div>
-                <div className="text-xs text-gray-400">Never played</div>
-              </div>
-              <div className="text-center">
-                <div className="bg-blue-500 rounded-lg p-4 mb-2">
-                  <div className="text-2xl font-bold text-white">
-                    {stats.diversity.playtimeSpread.explored}
-                  </div>
-                </div>
-                <div className="text-sm text-gray-300">Explored</div>
-                <div className="text-xs text-gray-400">0-1 hour</div>
+                <div className="text-sm text-gray-300">Mastered</div>
+                <div className="text-xs text-gray-400">10+ hours</div>
               </div>
               <div className="text-center">
                 <div className="bg-green-500 rounded-lg p-4 mb-2">
@@ -214,13 +206,22 @@ export default function GameCollection() {
                 <div className="text-xs text-gray-400">1-10 hours</div>
               </div>
               <div className="text-center">
-                <div className="bg-orange-500 rounded-lg p-4 mb-2">
+                <div className="bg-blue-500 rounded-lg p-4 mb-2">
                   <div className="text-2xl font-bold text-white">
-                    {stats.diversity.playtimeSpread.mastered}
+                    {stats.diversity.playtimeSpread.explored}
                   </div>
                 </div>
-                <div className="text-sm text-gray-300">Mastered</div>
-                <div className="text-xs text-gray-400">10+ hours</div>
+                <div className="text-sm text-gray-300">Explored</div>
+                <div className="text-xs text-gray-400">0-1 hour</div>
+              </div>
+              <div className="text-center">
+                <div className="bg-gray-500 rounded-lg p-4 mb-2">
+                  <div className="text-2xl font-bold text-white">
+                    {stats.diversity.playtimeSpread.untouched}
+                  </div>
+                </div>
+                <div className="text-sm text-gray-300">Untouched</div>
+                <div className="text-xs text-gray-400">Never played</div>
               </div>
             </div>
           </div>
@@ -310,36 +311,6 @@ export default function GameCollection() {
             </div>
           </div>
 
-          {/* Recent Acquisitions */}
-          {stats.collection.recentAcquisitions.length > 0 && (
-            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20">
-              <h2 className="text-2xl font-bold text-white mb-4">
-                🆕 Recent Acquisitions
-              </h2>
-              <p className="text-gray-300 mb-4">
-                Games you haven&apos;t played yet
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {stats.collection.recentAcquisitions.slice(0, 6).map(game => (
-                  <div
-                    key={game.appid}
-                    className="flex items-center space-x-3 bg-white/5 rounded-lg p-3"
-                  >
-                    <img
-                      src={getGameIcon(game)}
-                      alt={game.name}
-                      className="w-12 h-12 rounded"
-                    />
-                    <div className="flex-1">
-                      <p className="text-white font-medium">{game.name}</p>
-                      <p className="text-sm text-gray-400">Ready to play</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
           {/* Browse Collection */}
           <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20">
             <div className="flex justify-between items-center mb-4">
@@ -361,10 +332,12 @@ export default function GameCollection() {
                     key={game.appid}
                     className="flex items-center space-x-3 bg-white/5 rounded-lg p-3"
                   >
-                    <img
+                    <Image
                       src={getGameIcon(game)}
                       alt={game.name}
-                      className="w-10 h-10 rounded"
+                      width={40}
+                      height={40}
+                      className="rounded"
                     />
                     <div className="flex-1 min-w-0">
                       <p className="text-white font-medium truncate">
