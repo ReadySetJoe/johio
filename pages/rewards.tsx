@@ -28,6 +28,8 @@ export default function Rewards() {
       setSubscriptionStatus(response.data);
     } catch (error) {
       console.error("Error checking subscription:", error);
+      // If there's an error, assume not subscribed
+      setSubscriptionStatus({ isSubscriber: false, tier: null });
     } finally {
       setLoading(false);
     }

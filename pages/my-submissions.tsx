@@ -97,13 +97,13 @@ export default function MySubmissions() {
 
       <div className="container mx-auto px-4 py-8">
         <header className="text-center mb-12">
-          <div className="flex justify-between items-center mb-6">
-            <Link
-              href="/rewards"
-              className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors duration-200"
-            >
-              ← Back to Rewards
-            </Link>
+          <Link
+            href="/rewards"
+            className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors duration-200"
+          >
+            ← Back to Rewards
+          </Link>
+          <div className="flex justify-between items-center my-6">
             <h1 className="text-4xl font-bold text-white">My Submissions</h1>
             <Link
               href="/submit"
